@@ -1,0 +1,144 @@
+/* Page Loader - FIXED */
+.page-loader {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999 !important; /* زيادة الـ z-index */
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+.page-loader.fade-out {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.loader-content {
+  text-align: center;
+  z-index: 100000;
+}
+
+.medical-loader {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 30px;
+}
+
+.pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: rgba(13, 110, 253, 0.1);
+  animation: pulse-animation 2s ease-in-out infinite;
+}
+
+.pulse::before,
+.pulse::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(13, 110, 253, 0.2);
+}
+
+.pulse::before {
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  right: 10%;
+  animation: pulse-animation 2s ease-in-out infinite 0.3s;
+}
+
+.pulse::after {
+  width: 60%;
+  height: 60%;
+  top: 20%;
+  right: 20%;
+  animation: pulse-animation 2s ease-in-out infinite 0.6s;
+}
+
+.cross {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  font-size: 40px;
+  color: var(--primary-color);
+  font-weight: bold;
+  animation: rotate-cross 3s linear infinite;
+}
+
+.page-loader p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loading-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+/* إصلاح مشكلة عدم التمرير بعد إزالة اللودر */
+body:not(.no-scroll) {
+  overflow-y: auto !important;
+}
+
+/* Loader Animations */
+@keyframes pulse-animation {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes rotate-cross {
+  0% {
+    transform: translate(50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
